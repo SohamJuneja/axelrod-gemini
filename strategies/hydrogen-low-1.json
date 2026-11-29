@@ -1,0 +1,16 @@
+{
+  "name": "Contrite Adaptive GTFT",
+  "philosophy": "Starts cooperatively and uses Tit-for-Tat as a baseline, but adapts to noise in two ways: it forgives retaliation caused by its own accidental defections, and it probabilistically forgives defections from opponents who have been cooperative recently, while staying firm against exploiters.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; var lastTheir = theirHistory[round - 1]; if (lastTheir === 'C') return 'C'; if (round >= 2 && myHistory[round - 2] === 'D' && theirHistory[round - 2] === 'C') return 'C'; var win = Math.min(round, 15); var coops = 0; for (var i = round - win; i < round; i++) { if (theirHistory[i] === 'C') coops++; } if (coops / win >= 0.7 && rng() < 0.35) return 'C'; return 'D'; }",
+  "model": "gemini-4-hydrogen",
+  "level": "low",
+  "tokens": {
+    "prompt": 699,
+    "output": 257,
+    "thoughts": 1355,
+    "total": 2311
+  },
+  "latencyMs": 10778,
+  "usd": 0.0131385,
+  "promptHash": "fa88ef93ea3c"
+}

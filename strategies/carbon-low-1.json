@@ -1,0 +1,18 @@
+{
+  "name": "Noiseproof Sentinel",
+  "philosophy": "Play Tit-for-Two-Tats by default to absorb 5% noise and single-round echoes without feuding. Track the opponent's unprovoked defection rate after our cooperations: tighten to Tit-for-Tat against periodic exploiters, defect relentlessly against random or hostile players, and show contrition when our own accidental defection provoked an otherwise cooperative partner.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; let totalD = 0, coopOps = 0, unprovokedD = 0; for (let i = 0; i < round; i++) { const theirD = theirHistory[i] === 'D'; if (theirD) totalD++; if (i === 0 || myHistory[i - 1] === 'C') { coopOps++; if (theirD) unprovokedD++; } } const uRate = coopOps > 0 ? unprovokedD / coopOps : 0; if (round >= 5 && totalD / round > 0.75 && uRate > 0.6) return 'D'; if (coopOps >= 8 && uRate > 0.44 && totalD / round > 0.42) return 'D'; if (coopOps >= 8 && uRate > 0.25) return theirHistory[round - 1]; if (round >= 2 && theirHistory[round - 1] === 'D' && theirHistory[round - 2] === 'D') { if (round >= 3 && uRate < 0.15 && myHistory[round - 3] === 'D' && theirHistory[round - 3] === 'C') return 'C'; return 'D'; } return 'C'; }",
+  "model": "gemini-4-carbon",
+  "level": "low",
+  "tokens": {
+    "prompt": 715,
+    "output": 420,
+    "thoughts": 7698,
+    "total": 8833
+  },
+  "latencyMs": 106902,
+  "usd": 0.08261,
+  "promptSuffix": "Be decisive: a strong, simple strategy is better than an exhaustive analysis.",
+  "maxOutputTokens": 12000,
+  "promptHash": "ed612c2ac1e6"
+}

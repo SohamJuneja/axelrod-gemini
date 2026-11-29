@@ -1,0 +1,16 @@
+{
+  "name": "Contrite Generous TFT",
+  "philosophy": "Contrite and generous Tit-for-Tat tuned for 5% noise. Starts cooperatively, forgives isolated defections probabilistically, and uses contrite recovery so accidental defections never spark endless retaliation cycles. Tracks unprovoked defections after our cooperation to identify and permanently defect against chronic defectors or random players while maintaining high mutual cooperation with reciprocal strategies.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; var afterC = 0, unprovoked = 0; for (var i = 1; i < round; i++) { if (myHistory[i - 1] === 'C') { afterC++; if (theirHistory[i] === 'D') unprovoked++; } } if ((afterC >= 4 && unprovoked === afterC && round >= 7) || (afterC >= 12 && unprovoked / afterC > 0.42)) return 'D'; var lastMy = myHistory[round - 1], lastTheir = theirHistory[round - 1]; if (lastTheir === 'C') return 'C'; if (round >= 2 && myHistory[round - 2] === 'D' && theirHistory[round - 2] === 'C' && lastMy === 'C') return 'C'; if (lastMy === 'D') return rng() < 0.4 ? 'C' : 'D'; if (round < 2 || theirHistory[round - 2] === 'C') return rng() < 0.2 ? 'C' : 'D'; return 'D'; }",
+  "model": "gemini-4-hydrogen",
+  "level": "high",
+  "tokens": {
+    "prompt": 699,
+    "output": 384,
+    "thoughts": 10950,
+    "total": 12033
+  },
+  "latencyMs": 58513,
+  "usd": 0.0860535,
+  "promptHash": "fa88ef93ea3c"
+}

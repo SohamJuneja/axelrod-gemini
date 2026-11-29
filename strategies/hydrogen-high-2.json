@@ -1,0 +1,16 @@
+{
+  "name": "Contrite Generous Guard",
+  "philosophy": "Nice, contrite, and generous against cooperators to absorb 5% noise without echo wars, while punishing chronic or unresponsive defectors. Uses contrition after accidental defections, 20% generosity on isolated slips, two-round deadlock-breaking probes, and an unprovoked-defection detector to switch to pure defection against AllD, random, or triggered Grim strategies.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; var myC = 0, theirD_after_myC = 0, recentTheirC = 0, recentStart = round > 12 ? round - 12 : 0; for (var i = 0; i < round; i++) { if (theirHistory[i] === 'C' && i >= recentStart) recentTheirC++; if (i < round - 1 && myHistory[i] === 'C') { myC++; if (theirHistory[i + 1] === 'D') theirD_after_myC++; } } var recentCoop = recentTheirC / (round - recentStart); var failedProbes = 0, lastProbeRound = -100; for (var j = 1; j < round - 1; j++) { if (myHistory[j - 1] === 'D' && theirHistory[j - 1] === 'D' && myHistory[j] === 'C') { lastProbeRound = j; if (theirHistory[j + 1] === 'D') failedProbes++; } } if (round >= 2 && myHistory[round - 2] === 'D' && theirHistory[round - 2] === 'D' && myHistory[round - 1] === 'C' && failedProbes < 2) return 'C'; var unprovokedDRate = myC >= 10 ? theirD_after_myC / myC : 0; var justCooperated = myHistory[round - 1] === 'C' && theirHistory[round - 1] === 'C' && unprovokedDRate <= 0.35; var isHostile = (myC >= 12 && unprovokedDRate > 0.35) || (round >= 10 && recentCoop <= 0.20 && !justCooperated); if (isHostile) { if (failedProbes < 2 && round - lastProbeRound >= 25 && round >= 15 && recentCoop <= 0.25) return 'C'; return 'D'; } if (theirHistory[round - 1] === 'C') return 'C'; if (round < 3 || theirHistory[round - 2] === 'D') return 'D'; if (recentCoop >= 0.70 && myHistory[round - 2] === 'D' && theirHistory[round - 2] === 'C') return 'C'; if (recentCoop >= 0.65 && rng() < 0.20) return 'C'; return 'D'; }",
+  "model": "gemini-4-hydrogen",
+  "level": "high",
+  "tokens": {
+    "prompt": 699,
+    "output": 712,
+    "thoughts": 22258,
+    "total": 23669
+  },
+  "latencyMs": 115812,
+  "usd": 0.1733235,
+  "promptHash": "fa88ef93ea3c"
+}

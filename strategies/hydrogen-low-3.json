@@ -1,0 +1,16 @@
+{
+  "name": "Contrite Generous TFT",
+  "philosophy": "Starts cooperative, forgives occasional defections to survive 5% noise, shows contrition after own accidental defections, and locks into defection against consistently hostile opponents.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; var theirC = 0; for (var i = 0; i < round; i++) { if (theirHistory[i] === 'C') theirC++; } if (round >= 12 && theirC / round < 0.25) return 'D'; if (theirHistory[round - 1] === 'C') return 'C'; if (round >= 2 && myHistory[round - 2] === 'D' && theirHistory[round - 2] === 'C') return 'C'; if (rng() < 0.25) return 'C'; return 'D'; }",
+  "model": "gemini-4-hydrogen",
+  "level": "low",
+  "tokens": {
+    "prompt": 699,
+    "output": 236,
+    "thoughts": 1082,
+    "total": 2017
+  },
+  "latencyMs": 8487,
+  "usd": 0.0109335,
+  "promptHash": "fa88ef93ea3c"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Contrite Generous TFT",
+  "philosophy": "Noise-resilient Contrite Generous Tit-for-Tat. Starts cooperative and mirrors cooperation. Forgives isolated defections when the opponent's recent defection rate is low, and immediately forgives retaliation triggered by our own accidental defections to prevent echo spirals. Switches to defecting against persistently hostile, random, or exploitative opponents.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; var totalD = 0; for (var i = 0; i < round; i++) { if (theirHistory[i] === 'D') totalD++; } var dRate = totalD / round; var win = round < 16 ? round : 16; var recentD = 0; for (var j = round - win; j < round; j++) { if (theirHistory[j] === 'D') recentD++; } var recentDRate = recentD / win; if (round >= 12 && recentDRate > 0.35 && dRate > 0.25) { return 'D'; } var lastThey = theirHistory[round - 1]; if (lastThey === 'C') { return 'C'; } if (round >= 2 && myHistory[round - 2] === 'D' && theirHistory[round - 2] === 'C') { return 'C'; } var prevThey = round >= 2 ? theirHistory[round - 2] : 'C'; if (prevThey === 'C' && recentDRate <= 0.20) { return 'C'; } if (rng() < 0.10 && recentDRate <= 0.25) { return 'C'; } return 'D'; }",
+  "model": "gemini-4-hydrogen",
+  "level": "medium",
+  "tokens": {
+    "prompt": 699,
+    "output": 408,
+    "thoughts": 4880,
+    "total": 5987
+  },
+  "latencyMs": 29056,
+  "usd": 0.0407085,
+  "promptHash": "fa88ef93ea3c"
+}

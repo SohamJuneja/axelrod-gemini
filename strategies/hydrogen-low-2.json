@@ -1,0 +1,16 @@
+{
+  "name": "Adaptive Generous TFT",
+  "philosophy": "Starts cooperatively and rewards cooperation immediately. Against defection, it tracks the opponent's recent cooperation rate to distinguish noise from malice, forgiving occasional slips to prevent death spirals while strictly punishing chronic defectors.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; var lastThem = theirHistory[round - 1]; if (lastThem === 'C') return 'C'; var start = Math.max(0, round - 20); var coop = 0; for (var i = start; i < round; i++) { if (theirHistory[i] === 'C') coop++; } var rate = coop / (round - start); if (round >= 10 && rate < 0.3) return 'D'; var forgiveProb = rate >= 0.75 ? 0.25 : 0.1; if (round >= 2 && myHistory[round - 2] === 'D' && theirHistory[round - 2] === 'C') forgiveProb = 0.5; return rng() < forgiveProb ? 'C' : 'D'; }",
+  "model": "gemini-4-hydrogen",
+  "level": "low",
+  "tokens": {
+    "prompt": 699,
+    "output": 287,
+    "thoughts": 1175,
+    "total": 2161
+  },
+  "latencyMs": 10019,
+  "usd": 0.0120135,
+  "promptHash": "fa88ef93ea3c"
+}

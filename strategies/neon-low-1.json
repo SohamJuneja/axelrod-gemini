@@ -1,0 +1,18 @@
+{
+  "name": "Guarded Generous TFT",
+  "philosophy": "Starts cooperatively and mirrors cooperation. When facing a defection, it forgives 20% of the time to break noise-induced retaliation spirals, unless the opponent has defected in over 60% of recent rounds, in which case forgiveness is suspended to prevent exploitation.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; if (theirHistory[round - 1] === 'C') return 'C'; if (round >= 6) { let recentD = 0; const window = Math.min(round, 10); for (let i = round - window; i < round; i++) { if (theirHistory[i] === 'D') recentD++; } if (recentD / window > 0.6) return 'D'; } return rng() < 0.2 ? 'C' : 'D'; }",
+  "model": "gemini-4-neon",
+  "level": "low",
+  "tokens": {
+    "prompt": 718,
+    "output": 224,
+    "thoughts": 935,
+    "total": 1877
+  },
+  "latencyMs": 10794,
+  "usd": 0.019539,
+  "promptSuffix": "Be decisive: a strong, simple strategy is better than an exhaustive analysis.",
+  "maxOutputTokens": 12000,
+  "promptHash": "ed612c2ac1e6"
+}

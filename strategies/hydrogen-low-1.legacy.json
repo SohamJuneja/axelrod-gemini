@@ -1,0 +1,14 @@
+{
+  "name": "Forgiving Adaptive TFT",
+  "philosophy": "Start cooperative and mirror cooperation. Forgive occasional defections to prevent noise-induced retaliation spirals, and absorb likely retaliations after our own defections. However, stop forgiving if the opponent's overall cooperation rate drops below 25%.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; if (theirHistory[round - 1] === 'C') return 'C'; if (round >= 10) { var c = 0; for (var i = 0; i < round; i++) { if (theirHistory[i] === 'C') c++; } if (c / round < 0.25) return 'D'; } if (round >= 2 && myHistory[round - 2] === 'D' && theirHistory[round - 2] === 'C') return 'C'; return rng() < 0.15 ? 'C' : 'D'; }",
+  "model": "gemini-4-hydrogen",
+  "level": "low",
+  "tokens": {
+    "prompt": 697,
+    "output": 241,
+    "thoughts": 1158,
+    "total": 2096
+  },
+  "latencyMs": 9080
+}

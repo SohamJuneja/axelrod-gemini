@@ -1,0 +1,42 @@
+{
+  "name": "axelrod-gemini",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack",
+    "start": "next start",
+    "lint": "eslint",
+    "smoke": "tsx scripts/smoke.ts",
+    "local": "tsx scripts/run-local.ts",
+    "test": "vitest run",
+    "calibrate": "tsx scripts/calibrate.ts",
+    "collect": "tsx scripts/collect-strategies.ts",
+    "live": "tsx scripts/run-live.ts",
+    "report": "tsx scripts/report.ts",
+    "tag-timeouts": "tsx scripts/tag-timeouts.ts",
+    "analyze": "tsx scripts/analyze.ts",
+    "export": "tsx scripts/export.ts",
+    "fingerprint": "tsx scripts/fingerprint.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

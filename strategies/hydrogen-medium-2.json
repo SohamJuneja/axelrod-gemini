@@ -1,0 +1,16 @@
+{
+  "name": "Echo-Breaking GTFT",
+  "philosophy": "Nice, forgiving Tit-for-Tat tailored for noisy games. It always cooperates after cooperation, retaliates against repeated or frequent defections to prevent exploitation, forgives single defections 25% of the time (keeping probing unprofitable), and forgives with 60% probability if the defection likely retaliated against our own prior defection, breaking noise-induced retaliation echoes.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; var theirLast = theirHistory[round - 1]; if (theirLast === 'C') return 'C'; var window = round < 15 ? round : 15; var recentD = 0; for (var i = round - window; i < round; i++) { if (theirHistory[i] === 'D') recentD++; } if (round >= 6 && recentD / window > 0.4) return 'D'; if (round >= 2 && theirHistory[round - 2] === 'D') return 'D'; if (round >= 2 && myHistory[round - 2] === 'D') { return rng() < 0.6 ? 'C' : 'D'; } return rng() < 0.25 ? 'C' : 'D'; }",
+  "model": "gemini-4-hydrogen",
+  "level": "medium",
+  "tokens": {
+    "prompt": 699,
+    "output": 310,
+    "thoughts": 3410,
+    "total": 4419
+  },
+  "latencyMs": 21411,
+  "usd": 0.0289485,
+  "promptHash": "fa88ef93ea3c"
+}

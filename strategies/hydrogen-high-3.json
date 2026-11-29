@@ -1,0 +1,16 @@
+{
+  "name": "Contrite Adaptive GTFT",
+  "philosophy": "Adaptive Contrite Generous Tit-for-Tat. Starts cooperative and matches opponent cooperation. Forgives single defections with probability scaled to the opponent's cooperation rate, and forgives likely retaliation after an accidental self-defection, breaking noise-induced spirals. Locks into defection against persistent defectors when facing four consecutive defections or low long-term cooperation.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; var coops = 0, streak = 0; for (var i = 0; i < round; i++) { if (theirHistory[i] === 'C') { coops++; streak = 0; } else { streak++; } } if (streak >= 4 || (round >= 12 && coops / round < 0.45)) return 'D'; if (theirHistory[round - 1] === 'C') return 'C'; if (round >= 2 && myHistory[round - 2] === 'D' && theirHistory[round - 2] === 'C') return rng() < 0.75 ? 'C' : 'D'; var p = round < 10 ? 0.25 : 0.3 * (coops / round); return rng() < p ? 'C' : 'D'; }",
+  "model": "gemini-4-hydrogen",
+  "level": "high",
+  "tokens": {
+    "prompt": 699,
+    "output": 324,
+    "thoughts": 4314,
+    "total": 5337
+  },
+  "latencyMs": 26422,
+  "usd": 0.0358335,
+  "promptHash": "fa88ef93ea3c"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Contrite Generous TFT",
+  "philosophy": "Contrite Generous Tit-for-Tat. Starts cooperating and never defects first. Forgives isolated defections probabilistically to absorb 5% noise, and immediately apologizes when its own accidental defection triggers retaliation. Switches to strict defection against persistent or frequent defectors (3+ consecutive defections or >35% recent defection rate) to avoid exploitation.",
+  "code": "function move(myHistory, theirHistory, round, rng) { if (round === 0) return 'C'; var theirLast = theirHistory[round - 1]; if (theirLast === 'C') return 'C'; var consecD = 0; for (var i = round - 1; i >= 0 && theirHistory[i] === 'D'; i--) consecD++; if (consecD >= 3) return 'D'; var start = round > 20 ? round - 20 : 0; var defections = 0; for (var j = start; j < round; j++) { if (theirHistory[j] === 'D') defections++; } if (round >= 10 && defections / (round - start) > 0.35) return 'D'; if (myHistory[round - 1] === 'D') return 'C'; if (round >= 2 && myHistory[round - 2] === 'D' && theirHistory[round - 2] === 'C') return 'C'; return rng() < 0.3 ? 'C' : 'D'; }",
+  "model": "gemini-4-hydrogen",
+  "level": "medium",
+  "tokens": {
+    "prompt": 699,
+    "output": 360,
+    "thoughts": 4485,
+    "total": 5544
+  },
+  "latencyMs": 28455,
+  "usd": 0.037386,
+  "promptHash": "fa88ef93ea3c"
+}

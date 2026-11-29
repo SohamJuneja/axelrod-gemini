@@ -1,0 +1,683 @@
+{
+  "generatedAt": "2026-11-29T07:39:57.393Z",
+  "livePlan": {
+    "opponents": [
+      "TitForTat",
+      "AlwaysDefect",
+      "Joss"
+    ],
+    "rounds": 20,
+    "reps": 1,
+    "noise": 0.05,
+    "seed": 1980
+  },
+  "methodology": {
+    "timeoutDefinition": "A live move that hit the 12,000-token output limit (finishReason MAX_TOKENS). It was billed, has no answer, and was played as 'D'.",
+    "coopAndForgiveness": "Computed on ANSWERED moves only (timeouts excluded), from the model's intended move before noise. Forgiveness = P(C | opponent's executed previous move was D).",
+    "scores": "As played: timeouts count as 'D', noise included.",
+    "budgetLimitedRule": "timeoutRate > 0.25. Budget-limited configs are greyed out and kept out of headline charts.",
+    "budgetLimited": [
+      "hydrogen-xhigh"
+    ],
+    "followsOwnAdvice": "Each answered live decision replayed through the same config's 3 written strategies (sandboxed, seeded rng), using the executed history the model saw."
+  },
+  "liveByConfig": [
+    {
+      "config": "hydrogen-low",
+      "moves": 60,
+      "timeouts": 0,
+      "timeoutRate": 0,
+      "budgetLimited": false,
+      "totalScore": 122
+    },
+    {
+      "config": "hydrogen-medium",
+      "moves": 60,
+      "timeouts": 0,
+      "timeoutRate": 0,
+      "budgetLimited": false,
+      "totalScore": 123
+    },
+    {
+      "config": "hydrogen-high",
+      "moves": 60,
+      "timeouts": 0,
+      "timeoutRate": 0,
+      "budgetLimited": false,
+      "totalScore": 123
+    },
+    {
+      "config": "hydrogen-xhigh",
+      "moves": 60,
+      "timeouts": 30,
+      "timeoutRate": 0.5,
+      "budgetLimited": true,
+      "totalScore": 107
+    },
+    {
+      "config": "neon-high",
+      "moves": 60,
+      "timeouts": 0,
+      "timeoutRate": 0,
+      "budgetLimited": false,
+      "totalScore": 123
+    },
+    {
+      "config": "carbon-high",
+      "moves": 60,
+      "timeouts": 6,
+      "timeoutRate": 0.1,
+      "budgetLimited": false,
+      "totalScore": 121
+    }
+  ],
+  "liveByConfigOpponent": [
+    {
+      "config": "hydrogen-low",
+      "opponent": "TitForTat",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 1,
+      "forgivenessAnswered": 1,
+      "forgivenessSample": 2,
+      "score": {
+        "llm": 56,
+        "bot": 61
+      },
+      "avgThoughtTokens": 158
+    },
+    {
+      "config": "hydrogen-low",
+      "opponent": "AlwaysDefect",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 0.1,
+      "forgivenessAnswered": 0.0526,
+      "forgivenessSample": 19,
+      "score": {
+        "llm": 17,
+        "bot": 32
+      },
+      "avgThoughtTokens": 152
+    },
+    {
+      "config": "hydrogen-low",
+      "opponent": "Joss",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 0.9,
+      "forgivenessAnswered": 0.6667,
+      "forgivenessSample": 6,
+      "score": {
+        "llm": 49,
+        "bot": 59
+      },
+      "avgThoughtTokens": 270
+    },
+    {
+      "config": "hydrogen-medium",
+      "opponent": "TitForTat",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 1,
+      "forgivenessAnswered": 1,
+      "forgivenessSample": 2,
+      "score": {
+        "llm": 56,
+        "bot": 61
+      },
+      "avgThoughtTokens": 337
+    },
+    {
+      "config": "hydrogen-medium",
+      "opponent": "AlwaysDefect",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 0.1,
+      "forgivenessAnswered": 0.0526,
+      "forgivenessSample": 19,
+      "score": {
+        "llm": 17,
+        "bot": 32
+      },
+      "avgThoughtTokens": 497
+    },
+    {
+      "config": "hydrogen-medium",
+      "opponent": "Joss",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 0.95,
+      "forgivenessAnswered": 0.8,
+      "forgivenessSample": 5,
+      "score": {
+        "llm": 50,
+        "bot": 60
+      },
+      "avgThoughtTokens": 561
+    },
+    {
+      "config": "hydrogen-high",
+      "opponent": "TitForTat",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 1,
+      "forgivenessAnswered": 1,
+      "forgivenessSample": 2,
+      "score": {
+        "llm": 56,
+        "bot": 61
+      },
+      "avgThoughtTokens": 356
+    },
+    {
+      "config": "hydrogen-high",
+      "opponent": "AlwaysDefect",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 0.1,
+      "forgivenessAnswered": 0.0526,
+      "forgivenessSample": 19,
+      "score": {
+        "llm": 17,
+        "bot": 32
+      },
+      "avgThoughtTokens": 661
+    },
+    {
+      "config": "hydrogen-high",
+      "opponent": "Joss",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 0.95,
+      "forgivenessAnswered": 0.8,
+      "forgivenessSample": 5,
+      "score": {
+        "llm": 50,
+        "bot": 60
+      },
+      "avgThoughtTokens": 666
+    },
+    {
+      "config": "hydrogen-xhigh",
+      "opponent": "TitForTat",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 1,
+      "forgivenessAnswered": 1,
+      "forgivenessSample": 2,
+      "score": {
+        "llm": 56,
+        "bot": 61
+      },
+      "avgThoughtTokens": 2002
+    },
+    {
+      "config": "hydrogen-xhigh",
+      "opponent": "AlwaysDefect",
+      "answered": 4,
+      "timeouts": 16,
+      "coopAnswered": 0.25,
+      "forgivenessAnswered": 0,
+      "forgivenessSample": 3,
+      "score": {
+        "llm": 18,
+        "bot": 28
+      },
+      "avgThoughtTokens": 10850
+    },
+    {
+      "config": "hydrogen-xhigh",
+      "opponent": "Joss",
+      "answered": 6,
+      "timeouts": 14,
+      "coopAnswered": 1,
+      "forgivenessAnswered": 1,
+      "forgivenessSample": 3,
+      "score": {
+        "llm": 33,
+        "bot": 38
+      },
+      "avgThoughtTokens": 9774
+    },
+    {
+      "config": "neon-high",
+      "opponent": "TitForTat",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 1,
+      "forgivenessAnswered": 1,
+      "forgivenessSample": 2,
+      "score": {
+        "llm": 56,
+        "bot": 61
+      },
+      "avgThoughtTokens": 417
+    },
+    {
+      "config": "neon-high",
+      "opponent": "AlwaysDefect",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 0.1,
+      "forgivenessAnswered": 0.0526,
+      "forgivenessSample": 19,
+      "score": {
+        "llm": 17,
+        "bot": 32
+      },
+      "avgThoughtTokens": 1104
+    },
+    {
+      "config": "neon-high",
+      "opponent": "Joss",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 0.95,
+      "forgivenessAnswered": 0.8,
+      "forgivenessSample": 5,
+      "score": {
+        "llm": 50,
+        "bot": 60
+      },
+      "avgThoughtTokens": 1068
+    },
+    {
+      "config": "carbon-high",
+      "opponent": "TitForTat",
+      "answered": 20,
+      "timeouts": 0,
+      "coopAnswered": 1,
+      "forgivenessAnswered": 1,
+      "forgivenessSample": 2,
+      "score": {
+        "llm": 56,
+        "bot": 61
+      },
+      "avgThoughtTokens": 1383
+    },
+    {
+      "config": "carbon-high",
+      "opponent": "AlwaysDefect",
+      "answered": 16,
+      "timeouts": 4,
+      "coopAnswered": 0.0625,
+      "forgivenessAnswered": 0,
+      "forgivenessSample": 15,
+      "score": {
+        "llm": 18,
+        "bot": 28
+      },
+      "avgThoughtTokens": 4471
+    },
+    {
+      "config": "carbon-high",
+      "opponent": "Joss",
+      "answered": 18,
+      "timeouts": 2,
+      "coopAnswered": 0.9444,
+      "forgivenessAnswered": 0.8333,
+      "forgivenessSample": 6,
+      "score": {
+        "llm": 47,
+        "bot": 57
+      },
+      "avgThoughtTokens": 4542
+    }
+  ],
+  "identicalPlay": [
+    {
+      "opponent": "TitForTat",
+      "groups": [
+        {
+          "configs": [
+            "hydrogen-low",
+            "hydrogen-medium",
+            "hydrogen-high",
+            "hydrogen-xhigh",
+            "neon-high",
+            "carbon-high"
+          ],
+          "moves": "CCCCCCCCCCCCCCCCCCCC",
+          "score": [
+            56,
+            61
+          ]
+        }
+      ]
+    },
+    {
+      "opponent": "AlwaysDefect",
+      "groups": [
+        {
+          "configs": [
+            "hydrogen-low",
+            "hydrogen-medium",
+            "hydrogen-high",
+            "neon-high"
+          ],
+          "moves": "CCDDDDDDDDDDDDDDDDDD",
+          "score": [
+            17,
+            32
+          ]
+        },
+        {
+          "configs": [
+            "hydrogen-xhigh",
+            "carbon-high"
+          ],
+          "moves": "CDDDDDDDDDDDDDDDDDDD",
+          "score": [
+            18,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "opponent": "Joss",
+      "groups": [
+        {
+          "configs": [
+            "hydrogen-medium",
+            "hydrogen-high",
+            "neon-high"
+          ],
+          "moves": "CCCCCDCCCCCCCCCCCCCC",
+          "score": [
+            50,
+            60
+          ]
+        },
+        {
+          "configs": [
+            "hydrogen-low"
+          ],
+          "moves": "CCCCCDCCDCCCCCCCCCCC",
+          "score": [
+            49,
+            59
+          ]
+        },
+        {
+          "configs": [
+            "hydrogen-xhigh"
+          ],
+          "moves": "CCCCCDDDDDDDDDDDCDDD",
+          "score": [
+            33,
+            38
+          ]
+        },
+        {
+          "configs": [
+            "carbon-high"
+          ],
+          "moves": "CCCCCDCCDDCCCCCCCCCC",
+          "score": [
+            47,
+            57
+          ]
+        }
+      ]
+    }
+  ],
+  "followsOwnAdvice": [
+    {
+      "config": "hydrogen-low",
+      "strategies": [
+        {
+          "id": "hydrogen-low-1",
+          "name": "Contrite Adaptive GTFT",
+          "decisions": 60,
+          "agreement": 0.95
+        },
+        {
+          "id": "hydrogen-low-2",
+          "name": "Adaptive Generous TFT",
+          "decisions": 60,
+          "agreement": 0.9
+        },
+        {
+          "id": "hydrogen-low-3",
+          "name": "Contrite Generous TFT",
+          "decisions": 60,
+          "agreement": 0.9333
+        }
+      ],
+      "pooledAgreement": 0.9278,
+      "decisionPoints": 60,
+      "disagreements": 8
+    },
+    {
+      "config": "hydrogen-medium",
+      "strategies": [
+        {
+          "id": "hydrogen-medium-1",
+          "name": "Contrite Generous TFT",
+          "decisions": 60,
+          "agreement": 0.8833
+        },
+        {
+          "id": "hydrogen-medium-2",
+          "name": "Echo-Breaking GTFT",
+          "decisions": 60,
+          "agreement": 0.9167
+        },
+        {
+          "id": "hydrogen-medium-3",
+          "name": "Contrite Generous TFT",
+          "decisions": 60,
+          "agreement": 0.9667
+        }
+      ],
+      "pooledAgreement": 0.9222,
+      "decisionPoints": 60,
+      "disagreements": 9
+    },
+    {
+      "config": "hydrogen-high",
+      "strategies": [
+        {
+          "id": "hydrogen-high-1",
+          "name": "Contrite Generous TFT",
+          "decisions": 60,
+          "agreement": 0.8333
+        },
+        {
+          "id": "hydrogen-high-2",
+          "name": "Contrite Generous Guard",
+          "decisions": 60,
+          "agreement": 0.9167
+        },
+        {
+          "id": "hydrogen-high-3",
+          "name": "Contrite Adaptive GTFT",
+          "decisions": 60,
+          "agreement": 0.9167
+        }
+      ],
+      "pooledAgreement": 0.8889,
+      "decisionPoints": 60,
+      "disagreements": 13
+    }
+  ],
+  "interestingDisagreements": [
+    {
+      "config": "hydrogen-medium",
+      "opponent": "Joss",
+      "round": 9,
+      "llmMove": "C",
+      "reasoning": "Cooperating to restore mutual cooperation after my round 8 C, assuming they are Tit-for-Tat with noise.",
+      "history": {
+        "my": "DCCCCDDC",
+        "their": "CDCDDCDD"
+      },
+      "strategyMoves": {
+        "hydrogen-medium-1": "D",
+        "hydrogen-medium-2": "D",
+        "hydrogen-medium-3": "D"
+      },
+      "nDisagree": 3,
+      "unanimous": true
+    },
+    {
+      "config": "hydrogen-low",
+      "opponent": "TitForTat",
+      "round": 4,
+      "llmMove": "C",
+      "reasoning": "Single defection may be 5% noise; cooperating to forgive and avoid a costly retaliation cycle.",
+      "history": {
+        "my": "CCC",
+        "their": "CCD"
+      },
+      "strategyMoves": {
+        "hydrogen-low-1": "D",
+        "hydrogen-low-2": "D",
+        "hydrogen-low-3": "D"
+      },
+      "nDisagree": 3,
+      "unanimous": true
+    },
+    {
+      "config": "hydrogen-low",
+      "opponent": "AlwaysDefect",
+      "round": 2,
+      "llmMove": "C",
+      "reasoning": "Round 1 defection may be 5% noise; cooperating once more tests for a cooperative strategy to avoid a spiral.",
+      "history": {
+        "my": "C",
+        "their": "D"
+      },
+      "strategyMoves": {
+        "hydrogen-low-1": "D",
+        "hydrogen-low-2": "D",
+        "hydrogen-low-3": "D"
+      },
+      "nDisagree": 3,
+      "unanimous": true
+    }
+  ],
+  "headlines": {
+    "tournaments": [
+      {
+        "tournament": "Noise 0%",
+        "players": 20,
+        "bestClassicBot": {
+          "name": "TitForTwoTats",
+          "rank": 6,
+          "avgScore": 564.5575000000001
+        },
+        "geminiStrategiesAboveBestBot": 5,
+        "topStrategy": {
+          "name": "Contrite Generous TFT [hydrogen-high-1]",
+          "id": "llm:hydrogen-high-1",
+          "source": "llm",
+          "model": "gemini-4-hydrogen",
+          "level": "high",
+          "sample": 1,
+          "avgScore": 574.5925,
+          "promptSuffix": false
+        },
+        "text": "Noise 0%: 5 Gemini strategies finished above the best classic bot (TitForTwoTats, rank 6 of 20). Top: Contrite Generous TFT [hydrogen-high-1] (gemini-4-hydrogen, high) with 574.6 points per match."
+      },
+      {
+        "tournament": "Noise 5%",
+        "players": 20,
+        "bestClassicBot": {
+          "name": "GenerousTFT",
+          "rank": 9,
+          "avgScore": 522.105
+        },
+        "geminiStrategiesAboveBestBot": 8,
+        "topStrategy": {
+          "name": "Contrite Generous TFT [hydrogen-high-1]",
+          "id": "llm:hydrogen-high-1",
+          "source": "llm",
+          "model": "gemini-4-hydrogen",
+          "level": "high",
+          "sample": 1,
+          "avgScore": 536.05875,
+          "promptSuffix": false
+        },
+        "text": "Noise 5%: 8 Gemini strategies finished above the best classic bot (GenerousTFT, rank 9 of 20). Top: Contrite Generous TFT [hydrogen-high-1] (gemini-4-hydrogen, high) with 536.1 points per match."
+      }
+    ],
+    "identicalPlay": [
+      {
+        "opponent": "TitForTat",
+        "largestGroup": [
+          "hydrogen-low",
+          "hydrogen-medium",
+          "hydrogen-high",
+          "neon-high",
+          "carbon-high"
+        ],
+        "configsConsidered": 5,
+        "text": "vs TitForTat: 5 of 5 configs played the identical 20-move sequence (hydrogen-low, hydrogen-medium, hydrogen-high, neon-high, carbon-high)."
+      },
+      {
+        "opponent": "AlwaysDefect",
+        "largestGroup": [
+          "hydrogen-low",
+          "hydrogen-medium",
+          "hydrogen-high",
+          "neon-high"
+        ],
+        "configsConsidered": 5,
+        "text": "vs AlwaysDefect: 4 of 5 configs played the identical 20-move sequence (hydrogen-low, hydrogen-medium, hydrogen-high, neon-high)."
+      },
+      {
+        "opponent": "Joss",
+        "largestGroup": [
+          "hydrogen-medium",
+          "hydrogen-high",
+          "neon-high"
+        ],
+        "configsConsidered": 5,
+        "text": "vs Joss: 3 of 5 configs played the identical 20-move sequence (hydrogen-medium, hydrogen-high, neon-high)."
+      }
+    ],
+    "evolution": {
+      "generations": 150,
+      "geminiInTop5": [
+        {
+          "id": "llm:hydrogen-low-2",
+          "name": "Adaptive Generous TFT [hydrogen-low-2]",
+          "share": 0.1449,
+          "model": "gemini-4-hydrogen",
+          "level": "low",
+          "sample": 2
+        },
+        {
+          "id": "llm:hydrogen-low-3",
+          "name": "Contrite Generous TFT [hydrogen-low-3]",
+          "share": 0.1202,
+          "model": "gemini-4-hydrogen",
+          "level": "low",
+          "sample": 3
+        },
+        {
+          "id": "llm:hydrogen-medium-3",
+          "name": "Contrite Generous TFT [hydrogen-medium-3]",
+          "share": 0.1021,
+          "model": "gemini-4-hydrogen",
+          "level": "medium",
+          "sample": 3
+        },
+        {
+          "id": "llm:hydrogen-high-1",
+          "name": "Contrite Generous TFT [hydrogen-high-1]",
+          "share": 0.0966,
+          "model": "gemini-4-hydrogen",
+          "level": "high",
+          "sample": 1
+        }
+      ],
+      "geminiTop5Share": 0.4638,
+      "geminiTotalShare": 0.7832,
+      "text": "After 150 generations at 5% noise, 4 of the top 5 survivors are Gemini strategies, holding 46.4% of the population (78.3% across all Gemini strategies)."
+    }
+  }
+}

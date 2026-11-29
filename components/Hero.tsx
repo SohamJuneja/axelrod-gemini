@@ -1,0 +1,84 @@
+import { MatchStrip, type MatchMove } from "@/components/MatchStrip";
+
+type HeroProps = {
+  topEightGemini: number;
+  totalStrategies: number;
+  evolutionGeminiCount: number;
+  evolutionTopCount: number;
+  matchMoves: MatchMove[];
+};
+
+export function Hero({
+  topEightGemini,
+  totalStrategies,
+  evolutionGeminiCount,
+  evolutionTopCount,
+  matchMoves,
+}: HeroProps) {
+  return (
+    <section className="hero section-wrap" aria-labelledby="hero-title">
+      <p className="eyebrow"><span className="eyebrow-dot" />A Gemini 4 experiment</p>
+      <h1 id="hero-title">
+        Axelrod&apos;s Tournament,
+        <br />
+        Re-run with Gemini 4
+      </h1>
+      <div className="hero-intro">
+        <p className="lede">
+          In 1980, Robert Axelrod invited game theorists to submit strategies for
+          the iterated Prisoner&apos;s Dilemma. Forty-six years later, I asked Gemini
+          4: Hydrogen, Neon and Carbon. Then I made them play.
+        </p>
+        <span className="hero-index" aria-hidden="true">01 / 06</span>
+      </div>
+
+      <div className="stat-grid" aria-label="Experiment highlights">
+        <article className="stat-card">
+          <p className="stat-value">
+            Top {topEightGemini} <span>of {totalStrategies}</span>
+          </p>
+          <p className="stat-label">
+            Gemini strategies&apos; places in the noisy tournament
+          </p>
+          <span className="stat-rule stat-rule-blue" />
+        </article>
+        <article className="stat-card">
+          <p className="stat-value">
+            {evolutionGeminiCount} <span>of top {evolutionTopCount}</span>
+          </p>
+          <p className="stat-label">
+            Gemini strategies among evolution survivors after 150 generations
+          </p>
+          <span className="stat-rule stat-rule-teal" />
+        </article>
+        <article className="stat-card">
+          <p className="stat-value stat-phrase">More forgiving</p>
+          <p className="stat-label">
+            Live Gemini forgave where its own written rules would have defected
+          </p>
+          <span className="stat-rule stat-rule-coral" />
+        </article>
+      </div>
+
+      <div className="match-preview">
+        <div className="match-caption">
+          <div>
+            <p className="section-kicker">A match, move by move</p>
+            <p className="match-title">
+              <span className="gemini-text">Neon · High</span>
+              <span className="match-vs">vs</span>
+              Joss
+            </p>
+          </div>
+          <span className="round-count">20 ROUNDS</span>
+        </div>
+        <MatchStrip moves={matchMoves} />
+        <div className="match-legend">
+          <span><i className="legend-chip cooperate-chip" /> Cooperate</span>
+          <span><i className="legend-chip defect-chip" /> Defect</span>
+          <span className="match-note">Executed moves · 5% noise</span>
+        </div>
+      </div>
+    </section>
+  );
+}
