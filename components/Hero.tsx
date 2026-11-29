@@ -29,7 +29,6 @@ export function Hero({
           the iterated Prisoner&apos;s Dilemma. Forty-six years later, I asked Gemini
           4: Hydrogen, Neon and Carbon. Then I made them play.
         </p>
-        <span className="hero-index" aria-hidden="true">01 / 06</span>
       </div>
 
       <div className="stat-grid" aria-label="Experiment highlights">
@@ -76,6 +75,7 @@ export function Hero({
         <div className="match-legend">
           <span><i className="legend-chip cooperate-chip" /> Cooperate</span>
           <span><i className="legend-chip defect-chip" /> Defect</span>
+          <span><i className="legend-chip noise-chip" /> Noise flip</span>
           <span className="match-note">Executed moves · 5% noise</span>
         </div>
       </div>

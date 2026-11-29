@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 export type MatchMove = {
   gemini: string;
   classic: string;
+  noiseFlip: boolean;
 };
 
 export function MatchStrip({ moves }: { moves: MatchMove[] }) {
@@ -45,10 +46,10 @@ export function MatchStrip({ moves }: { moves: MatchMove[] }) {
               move.gemini === "C" ? "move-cooperate" : "move-defect"
             }`}
             key={index}
-            title={`Round ${index + 1}: Neon ${move.gemini}, Joss ${move.classic}`}
+            title={`Round ${index + 1}: Neon ${move.gemini}, Joss ${move.classic}${move.noiseFlip ? " · noise flip" : ""}`}
           >
             <span>{move.gemini}</span>
-            <i className={move.classic === "C" ? "opponent-cooperate" : "opponent-defect"} />
+            {move.noiseFlip && <i className="noise-flip-dot" aria-label="Noise flip" />}
           </span>
         );
       })}

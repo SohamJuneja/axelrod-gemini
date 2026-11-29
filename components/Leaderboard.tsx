@@ -32,7 +32,7 @@ function displayName(entry: Entry) {
 }
 
 export function Leaderboard({ noNoise, noiseFive }: LeaderboardProps) {
-  const [noise, setNoise] = useState<"0" | "5">("0");
+  const [noise, setNoise] = useState<"0" | "5">("5");
   const entries = noise === "0" ? noNoise : noiseFive;
   const highestScore = Math.max(...entries.map((entry) => entry.avgScore));
   const bestClassicRank = Math.min(
@@ -96,7 +96,7 @@ export function Leaderboard({ noNoise, noiseFive }: LeaderboardProps) {
                       <a
                         aria-label={`${displayName(entry)} prompt suffix, see methodology`}
                         className="suffix-mark"
-                        href="#methodology"
+                        href="#prompt-suffix"
                       >
                         †
                       </a>
