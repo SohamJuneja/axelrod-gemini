@@ -25,9 +25,11 @@ export function Hero({
       </h1>
       <div className="hero-intro">
         <p className="lede">
-          In 1980, Robert Axelrod invited game theorists to submit strategies for
-          the iterated Prisoner&apos;s Dilemma. Forty-six years later, I asked Gemini
-          4: Hydrogen, Neon and Carbon. Then I made them play.
+          After a game-theory exam, I took an endsems study break to revisit
+          Robert Axelrod&apos;s 1980 tournament. The Prisoner&apos;s Dilemma is a
+          repeated choice: cooperate for shared gains, or defect for a quick win
+          and risk retaliation. I asked Gemini 4—Hydrogen, Neon and Carbon—to
+          write strategies, then made them play.
         </p>
       </div>
 

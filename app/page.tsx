@@ -185,7 +185,17 @@ export default function Home() {
             budgetLimited: analysis.methodology.budgetLimited,
           }}
         />
-        <Strategies />
+        <Strategies
+          items={strategies.strategies.map((strategy) => ({
+            id: strategy.id,
+            model: strategy.model,
+            level: strategy.level,
+            sample: strategy.sample,
+            name: strategy.name,
+            philosophy: strategy.philosophy,
+            promptSuffix: strategy.promptSuffix,
+          }))}
+        />
       </main>
 
       <footer className="site-footer">

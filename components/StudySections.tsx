@@ -667,10 +667,44 @@ export function Methodology({ data }: { data: MethodologyData }) {
   );
 }
 
-export function Strategies() {
+type StrategyCard = {
+  id: string;
+  model: string;
+  level: string;
+  sample: number;
+  name: string;
+  philosophy: string;
+  promptSuffix: string | null;
+};
+
+export function Strategies({ items }: { items: StrategyCard[] }) {
   return (
-    <section className="placeholder-section strategies-placeholder" id="strategies">
-      <h2>The submitted strategies</h2>
+    <section className="study-section strategies-section" id="strategies">
+      <div className="study-section-inner">
+        <div className="study-heading">
+          <p className="eyebrow"><span className="eyebrow-dot" />07 — The submitted strategies</p>
+          <h2>Eleven ways to play.</h2>
+          <p className="study-deck">
+            Each entry is one independently generated strategy. Read the model&apos;s
+            proposed rule before seeing how it performed.
+          </p>
+        </div>
+        <div className="strategy-card-grid">
+          {items.map((item) => (
+            <article className="strategy-card" key={item.id}>
+              <div className="strategy-card-meta">
+                <span>{configLabel(`${item.model.replace("gemini-4-", "")}-${item.level}`)}</span>
+                <span>Sample {item.sample}</span>
+              </div>
+              <h3>
+                {item.name}
+                {item.promptSuffix && <a aria-label="Strategy used an extra prompt suffix; see methodology" href="#prompt-suffix">†</a>}
+              </h3>
+              <p>{item.philosophy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

@@ -1243,8 +1243,56 @@ a:focus-visible {
   color: var(--foreground);
 }
 
-.strategies-placeholder {
-  border-top: 1px solid var(--border);
+.strategy-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.strategy-card {
+  min-height: 192px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  background: #0e1115;
+}
+
+.strategy-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--faint);
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 8px;
+  letter-spacing: 0.04em;
+}
+
+.strategy-card-meta span:first-child {
+  color: var(--blue);
+}
+
+.strategy-card h3 {
+  margin: 14px 0 0;
+  color: #e0e9fb;
+  font-family: "Instrument Serif", "Iowan Old Style", "Baskerville", Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.strategy-card h3 a {
+  margin-left: 3px;
+  color: var(--blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+}
+
+.strategy-card > p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.65;
 }
 
 @media (max-width: 720px) {
@@ -1454,6 +1502,14 @@ a:focus-visible {
 
   .disagreement-grid {
     grid-template-columns: 1fr;
+  }
+
+  .strategy-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .strategy-card {
+    min-height: auto;
   }
 
   .methodology-list li {
