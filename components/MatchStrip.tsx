@@ -11,8 +11,20 @@ export function MatchStrip({ moves }: { moves: MatchMove[] }) {
   const [revealed, setRevealed] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setRevealed(moves.length);
+      return;
+    }
+
     const timer = window.setInterval(() => {
-      setRevealed((current) => (current >= moves.length ? 0 : current + 1));
+      setRevealed((current) => {
+        if (current >= moves.length) {
+          window.clearInterval(timer);
+          return current;
+        }
+
+        return current + 1;
+      });
     }, 170);
 
     return () => window.clearInterval(timer);
